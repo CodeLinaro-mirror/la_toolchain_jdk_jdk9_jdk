@@ -28,6 +28,8 @@ include LibCommon.gmk
 ifeq ($(OPENJDK_TARGET_OS), macosx)
   # JavaNativeFoundation framework not supported in static builds 
   ifneq ($(STATIC_BUILD), true)
+  # ANDROID: disable libosxsecurity library, it requires an Apple runtime library to build
+  ifdef NEVER_BUILD
 
   ################################################################################
 
@@ -62,5 +64,6 @@ ifeq ($(OPENJDK_TARGET_OS), macosx)
 
   ################################################################################
 
+  endif
   endif
 endif
